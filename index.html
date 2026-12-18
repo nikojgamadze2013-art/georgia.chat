@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ka"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Georgian Chat</title>
+<style>
+:root{--bg:#e8f0fc;--card:#fff;--tx:#0b1b3a;--mu:#5f7090;--pr:#1d6bff;--pr2:#0b3fcf;--bd:#d6e2f5;--in:#eef3fc}
+[data-theme=dark]{--bg:#070d1f;--card:#0f1a36;--tx:#e6edff;--mu:#8798c2;--bd:#1b2a52;--in:#0a1330}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Georgian',sans-serif;background:var(--bg);color:var(--tx)}
+button,input,textarea{font:inherit;color:inherit}a{color:inherit;text-decoration:none}
+.btn{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600}
+.btn.sec{background:var(--in);color:var(--pr);border:1px solid var(--bd)}.btn.red{background:#e5484d}
+input,textarea{width:100%;background:var(--in);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;outline:0;resize:vertical}
+input:focus,textarea:focus{border-color:var(--pr)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 14px #1d6bff14}
+.av{border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--pr),#6fb1ff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.av.sq{border-radius:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}.mu{color:var(--mu);font-size:13px}.nm{font-weight:700}
+#auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:var(--card)}
+.ab{background:linear-gradient(160deg,#08205f,#0b3fcf 55%,#1d6bff);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between}
+.ab .lg{font-size:22px;font-weight:800;letter-spacing:.3px}.ab h2{font-size:34px;line-height:1.25;margin:0 0 12px;font-weight:700}.ab p{color:#c9dbff;margin:0;max-width:420px;line-height:1.6}
+.ab ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}.ab li{display:flex;gap:12px;align-items:center;color:#e3edff}.ab li i{font-style:normal;width:34px;height:34px;border-radius:9px;background:#ffffff1f;display:flex;align-items:center;justify-content:center}
+.ab small{color:#9db8f0}
+.af{display:flex;align-items:center;justify-content:center;padding:32px;background:var(--card)}.afb{width:100%;max-width:380px}
+.afb h1{margin:0 0 6px;font-size:26px}.afb .sub{color:var(--mu);font-size:14px;margin:0}
+.mlogo{display:none;font-weight:800;font-size:20px;color:var(--pr);margin-bottom:22px}
+.tb{display:flex;border-bottom:1px solid var(--bd);margin:22px 0 6px}.tb button{flex:1;background:none;border:0;padding:12px;font-weight:600;color:var(--mu);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}.tb button.on{color:var(--pr);border-color:var(--pr)}
+.lbl{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}.pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;padding:6px 8px;color:var(--mu);font-size:13px}
+.afb .btn{width:100%;padding:12px;border-radius:8px;font-size:15px}.afb input{border-radius:8px;padding:12px}
+.ft{margin-top:26px;text-align:center;color:var(--mu);font-size:12px}
+@media(max-width:800px){#auth{grid-template-columns:1fr}.ab{display:none}.mlogo{display:block}}
+.err{color:#e5484d;font-size:14px;min-height:20px;margin:6px 0}
+header{position:sticky;top:0;z-index:9;height:58px;background:var(--card);border-bottom:1px solid var(--bd);box-shadow:0 2px 12px #1d6bff18;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 14px;gap:10px}
+.logo{font-weight:800;font-size:19px;background:linear-gradient(135deg,var(--pr),var(--pr2));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.hl{display:flex;align-items:center;gap:10px}.hl input{max-width:200px;border-radius:20px;padding:8px 14px}
+.hn{display:flex;height:58px}.hn a{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px;font-size:20px;border-bottom:3px solid transparent;color:var(--mu)}
+.hn a small{font-size:11px}.hn a.on{color:var(--pr);border-color:var(--pr)}
+.hr{display:flex;justify-content:flex-end;align-items:center;gap:8px}.hr .ic{width:38px;height:38px;border-radius:50%;background:var(--in);display:flex;align-items:center;justify-content:center}
+.lay{display:grid;grid-template-columns:250px minmax(0,680px);justify-content:center;gap:20px;max-width:1000px;margin:16px auto;padding:0 12px}
+.side{position:sticky;top:74px;align-self:start}.side a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;font-weight:600}
+.side a:hover,.side a.on{background:var(--card);color:var(--pr)}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.side{display:none}}
+@media(max-width:600px){.hn a{padding:0 11px}.hn a small,.hl input{display:none}}
+.ph{width:100%;max-height:520px;object-fit:contain;border-radius:12px;margin-top:10px;background:#0b1226}
+.act{display:flex;gap:4px;margin-top:12px;border-top:1px solid var(--bd);padding-top:8px;flex-wrap:wrap}
+.act button{flex:1;background:none;border:0;cursor:pointer;color:var(--mu);font-weight:600;padding:8px 6px;border-radius:8px;white-space:nowrap}
+.act button:hover{background:var(--in)}.act .on{color:var(--pr)}
+.cm{display:flex;gap:8px;margin:8px 0;align-items:flex-start}.cm div{background:var(--in);border-radius:14px;padding:7px 12px}
+.ib{background:var(--in);border:0;border-radius:50%;width:34px;height:34px;cursor:pointer}
+.ban{height:210px;background:linear-gradient(135deg,#0b3fcf,#1d6bff 60%,#6fb1ff) center/cover;position:relative}.bb{position:absolute;right:12px;bottom:12px}
+.pf{display:flex;gap:16px;padding:0 18px 16px;flex-wrap:wrap;align-items:flex-end}.avr{position:relative;z-index:2;margin-top:-55px;border:4px solid var(--card);border-radius:50%;background:var(--card)}
+.pbtn{display:flex;gap:8px;flex-wrap:wrap}
+.chat{display:grid;grid-template-columns:220px 1fr;gap:14px}@media(max-width:700px){.chat{grid-template-columns:1fr}}
+.msgs{height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px}
+.m{max-width:75%;padding:8px 12px;border-radius:16px;background:var(--in);align-self:flex-start;word-break:break-word}
+.m.me{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;align-self:flex-end}
+.fr{padding:8px;border-radius:10px;cursor:pointer}.fr:hover,.fr.on{background:var(--in)}
+.sw{width:46px;height:26px;border-radius:13px;background:var(--bd);position:relative;cursor:pointer;border:0}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--pr)}.sw.on::after{left:23px}.swt{width:34px;height:34px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--bd);cursor:pointer}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--pr2);color:#fff;padding:10px 20px;border-radius:20px;z-index:99}
+</style></head><body>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token=localStorage.getItem('t'),me=null,timer=null;
+document.documentElement.dataset.theme=localStorage.getItem('theme')||'light';
+const AC={'ლურჯი':['#1d6bff','#0b3fcf'],'ცისფერი':['#0ea5e9','#0369a1'],'ღრმა ლურჯი':['#2549c9','#14267a'],'ინდიგო':['#6366f1','#3730a3']};
+function setAcc(n){const a=AC[n]||AC['ლურჯი'],s=document.documentElement.style;s.setProperty('--pr',a[0]);s.setProperty('--pr2',a[1]);localStorage.setItem('accent',n)}setAcc(localStorage.getItem('accent'));
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+async function api(u,m='GET',b){const r=await fetch('/api'+u,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:b?JSON.stringify(b):undefined});const d=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&token)logout(true);throw new Error(d.error||'შეცდომა')}return d}
+const av=(u,s=44)=>u.avatar?`<img class="av" style="width:${s}px;height:${s}px" src="${u.avatar}">`:`<div class="av" style="width:${s}px;height:${s}px;font-size:${s/2.3}px">${esc(u.username[0].toUpperCase())}</div>`;
+const when=t=>new Date(t).toLocaleString('ka-GE',{dateStyle:'short',timeStyle:'short'});
+function shrink(file,max,cb){const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.75))};im.src=rd.result};rd.readAsDataURL(file)}
+function logout(skip){if(!skip)api('/logout','POST').catch(()=>{});localStorage.removeItem('t');token=null;me=null;clearInterval(timer);showAuth()}
+
+function showAuth(){let mode='login';
+ $('#app').innerHTML=`<div id="auth"><section class="ab"><div class="lg">💬 Georgian Chat</div>
+ <div><h2>დაუკავშირდი მეგობრებს ერთ სივრცეში</h2><p>ქართული სოციალური ქსელი მიმოწერისთვის, ფოტოებისა და ვიდეოების გასაზიარებლად.</p>
+ <ul><li><i>✉️</i>პირადი მიმოწერა მეგობრებთან</li><li><i>📷</i>ფოტოები და ფირები</li><li><i>📄</i>გვერდები და შენახული პოსტები</li></ul></div>
+ <small>© Georgian Chat · შემქმნელი: ნიკოლოზ ჟღამაძე</small></section>
+ <section class="af"><div class="afb"><div class="mlogo">💬 Georgian Chat</div><h1 id="ht">ანგარიშში შესვლა</h1><p class="sub" id="hs2">შეიყვანეთ თქვენი მონაცემები გასაგრძელებლად</p>
+ <div class="tb"><button class="on" id="t1">შესვლა</button><button id="t2">რეგისტრაცია</button></div>
+ <label class="lbl" for="u">მომხმარებლის სახელი</label><input id="u" autocomplete="username">
+ <label class="lbl" for="p">პაროლი</label><div class="pw"><input id="p" type="password" autocomplete="current-password"><button type="button" id="eye">ჩვენება</button></div>
+ <div class="err" id="e"></div><button class="btn" id="go">შესვლა</button><div class="ft">დაცული კავშირი · თქვენი პაროლი დაშიფრულია</div></div></section></div>`;
+ const set=m=>{mode=m;$('#t1').classList.toggle('on',m=='login');$('#t2').classList.toggle('on',m!='login');$('#go').textContent=m=='login'?'შესვლა':'ანგარიშის შექმნა';$('#ht').textContent=m=='login'?'ანგარიშში შესვლა':'ახალი ანგარიშის შექმნა';$('#hs2').textContent=m=='login'?'შეიყვანეთ თქვენი მონაცემები გასაგრძელებლად':'შეავსეთ ველები რეგისტრაციისთვის';$('#e').textContent=''};
+ $('#t1').onclick=()=>set('login');$('#t2').onclick=()=>set('reg');
+ $('#eye').onclick=()=>{const p=$('#p'),s=p.type=='password';p.type=s?'text':'password';$('#eye').textContent=s?'დამალვა':'ჩვენება'};
+ const go=async()=>{try{const d=await api(mode=='login'?'/login':'/register','POST',{username:$('#u').value,password:$('#p').value});token=d.token;localStorage.setItem('t',token);start()}catch(e){$('#e').textContent=e.message}};
+ $('#go').onclick=go;$('#p').onkeydown=e=>e.key=='Enter'&&go()}
+
+const NAV=[['home','🏠','სახლი'],['reels','🎬','ფირები'],['people','👥','ხალხი'],['pages','📄','გვერდები']];
+const SIDE=[['me','👤','ჩემი პროფილი'],['friends','🧑‍🤝‍🧑','მეგობრები'],['pages','📄','გვერდები'],['reels','🎬','ფირები'],['saved','🔖','შენახული'],['chat','✉️','მიმოწერა'],['settings','⚙️','პარამეტრები'],['about','ℹ️','შემქმნელი']];
+async function start(){try{me=await api('/me')}catch{return showAuth()}
+ $('#app').innerHTML=`<header><div class="hl"><a class="logo" href="#/home">💬 Georgian Chat</a><input id="hs" placeholder="🔍 ძებნა"></div>
+ <nav class="hn">${NAV.map(n=>`<a data-r="${n[0]}" href="#/${n[0]}">${n[1]}<small>${n[2]}</small></a>`).join('')}</nav>
+ <div class="hr"><a class="ic" href="#/chat" title="მიმოწერა">✉️</a><a class="ic" href="#/settings" title="პარამეტრები">⚙️</a><a href="#/me">${av(me,38)}</a></div></header>
+ <div class="lay"><aside class="side">${SIDE.map(n=>`<a data-r="${n[0]}" href="#/${n[0]}"><span style="font-size:22px">${n[1]}</span>${n[2]}</a>`).join('')}</aside><main id="main"></main></div>`;
+ $('#hs').onkeydown=e=>{if(e.key=='Enter')location.hash='#/people/'+encodeURIComponent(e.target.value)};
+ route()}
+
+window.onhashchange=()=>me&&route();
+
+async function route(){clearInterval(timer);const[,p,id]=(location.hash||'#/home').slice(1).split('/');
+ const key=p=='u'&&id==me.id?'me':p;document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r==key));
+ const pg={home,reels,people:()=>people(decodeURIComponent(id||'')),friends:()=>people('',1),saved,pages:pagesPage,chat,me:()=>profile(),u:()=>profile(id),settings,about};
+ window.scrollTo(0,0);try{await(pg[p]||home)(id)}catch(e){$('#main').innerHTML='<div class="card">'+esc(e.message)+'</div>'}}
+
+function postHTML(p){return `<div class="card post" data-id="${p.id}"><div class="row"><a href="#/u/${p.user_id}">${av(p)}</a><div class="grow"><a class="nm" href="#/u/${p.user_id}">${esc(p.username)}</a><div class="mu">${when(p.created)}</div></div>${p.user_id==me.id?`<button class="ib" data-a="del" title="წაშლა">🗑</button>`:''}</div>
+ ${p.text?`<p style="white-space:pre-wrap">${esc(p.text)}</p>`:''}${p.image?`<img class="ph" src="${p.image}">`:''}${p.video_id?`<video class="ph" src="/video/${p.video_id}" controls playsinline preload="metadata" style="max-height:70vh"></video>`:''}
+ <div class="act"><button data-a="like" class="${p.liked?'on':''}">👍 მოწონება · <span>${p.likes}</span></button><button data-a="cm">💬 კომენტარი · <span>${p.ccount}</span></button><button data-a="share">🔁 გაზიარება</button><button data-a="save" class="${p.saved?'on':''}">🔖 <span>${p.saved?'შენახულია':'შენახვა'}</span></button></div><div class="cmb" style="display:none"></div></div>`}
+async function feed(el,qs){const ps=await api('/posts'+qs);el.innerHTML=ps.map(postHTML).join('')||'<div class="card mu" style="text-align:center">ჯერ არაფერია</div>'}
+async function loadC(po){const id=po.dataset.id,bx=po.querySelector('.cmb'),cs=await api('/posts/'+id+'/comments');po.querySelector('[data-a=cm] span').textContent=cs.length;
+ bx.innerHTML=cs.map(c=>`<div class="cm">${av(c,32)}<div><b>${esc(c.username)}</b> <span class="mu">${when(c.created)}</span><br>${esc(c.text)}</div></div>`).join('')+`<div class="row" style="margin-top:8px"><input class="ci" placeholder="დაწერე კომენტარი..."><button class="btn" data-a="send">გაგზავნა</button></div>`;
+ bx.querySelector('.ci').onkeydown=e=>e.key=='Enter'&&bx.querySelector('[data-a=send]').click()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const po=b.closest('.post'),id=po&&po.dataset.id,a=b.dataset.a;
+ try{if(a=='like'){const d=await api(`/posts/${id}/like`,'POST');b.classList.toggle('on',d.liked);b.querySelector('span').textContent=d.count}
+ else if(a=='save'){const d=await api(`/posts/${id}/save`,'POST');b.classList.toggle('on',d.saved);b.querySelector('span').textContent=d.saved?'შენახულია':'შენახვა'}
+ else if(a=='share'){await api(`/posts/${id}/share`,'POST');toast('გაზიარდა შენს გვერდზე ✓')}
+ else if(a=='del'){if(confirm('წავშალო პოსტი?')){await api('/posts/'+id,'DELETE');po.remove()}}
+ else if(a=='cm'){const bx=po.querySelector('.cmb');if(bx.style.display=='none'){bx.style.display='block';loadC(po)}else bx.style.display='none'}
+ else if(a=='send'){const i=po.querySelector('.ci');if(!i.value.trim())return;await api(`/posts/${id}/comments`,'POST',{text:i.value});loadC(po)}}catch(x){toast(x.message)}});
+
+async function home(){
+ $('#main').innerHTML=`<div class="card"><div class="row" style="align-items:flex-start">${av(me,42)}<textarea id="tx" rows="2" placeholder="რას ფიქრობ, ${esc(me.username)}?"></textarea></div><img id="pv" class="ph" style="display:none;max-height:220px">
+ <div class="row" style="margin-top:10px"><label class="btn sec">📷 ფოტო<input id="fi" type="file" accept="image/*" hidden></label><div class="grow"></div><button class="btn" id="pb">გამოქვეყნება</button></div></div><div id="feed"></div>`;
+ let img=null;$('#fi').onchange=e=>e.target.files[0]&&shrink(e.target.files[0],900,d=>{img=d;$('#pv').src=d;$('#pv').style.display='block'});
+ $('#pb').onclick=async()=>{try{await api('/posts','POST',{text:$('#tx').value,image:img});home()}catch(e){toast(e.message)}};
+ await feed($('#feed'),'?kind=post')}
+
+async function reels(){
+ $('#main').innerHTML=`<div class="card"><h3 style="margin-top:0">🎬 ფირები</h3><input id="vt" placeholder="აღწერა (არასავალდებულო)"><div class="row" style="margin-top:10px"><label class="btn sec">🎥 აირჩიე ვიდეო<input id="vf" type="file" accept="video/*" hidden></label><span class="mu grow" id="vn">მაქს. 10 მბ</span><button class="btn" id="vb">გამოქვეყნება</button></div></div><div id="feed"></div>`;
+ $('#vf').onchange=e=>$('#vn').textContent=e.target.files[0]?e.target.files[0].name:'მაქს. 10 მბ';
+ $('#vb').onclick=async()=>{const f=$('#vf').files[0];if(!f)return toast('აირჩიე ვიდეო');if(f.size>10485760)return toast('ვიდეო მაქსიმუმ 10 მბ უნდა იყოს');
+  $('#vb').textContent='იტვირთება...';const r=await fetch('/api/reels?t='+encodeURIComponent($('#vt').value),{method:'POST',headers:{'Content-Type':f.type||'video/mp4',Authorization:'Bearer '+token},body:f});
+  if(r.ok)reels();else{$('#vb').textContent='გამოქვეყნება';toast('ვერ აიტვირთა')}};
+ await feed($('#feed'),'?kind=reel')}
+
+const saved=async()=>{$('#main').innerHTML='<h2>🔖 შენახული</h2><div id="feed"></div>';await feed($('#feed'),'?saved=1')};
+
+async function people(q,fr){$('#main').innerHTML=(fr?'<h2>ჩემი მეგობრები</h2>':`<input id="q" value="${esc(q)}" placeholder="🔍 ძებნა სახელით..." style="margin-bottom:14px">`)+'<div id="ls"></div>';
+ const load=async()=>{const us=await api(fr?'/friends':'/users?q='+encodeURIComponent($('#q').value));
+  $('#ls').innerHTML=us.map(u=>`<div class="card row"><a href="#/u/${u.id}">${av(u,54)}</a><div class="grow"><a class="nm" href="#/u/${u.id}">${esc(u.username)}</a><div class="mu">${esc(u.bio)}</div></div>
+  ${u.friend?`<button class="btn sec" onclick="location.hash='#/chat/${u.id}'">✉️ მიწერა</button>`:''}
+  <button class="btn ${u.friend?'red':''}" data-f="${u.id}">${u.friend?'ამოშალე მეგობრებიდან':'დაამატე მეგობრებში'}</button></div>`).join('')||'<div class="card mu">არავინ მოიძებნა</div>';
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=async()=>{await api('/friends/'+b.dataset.f,'POST');load()})};
+ if(!fr)$('#q').oninput=load;load()}
+
+async function profile(id){id=id||me.id;const u=await api('/users/'+id),own=u.id==me.id;
+ $('#main').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="ban" style="${u.banner?`background-image:url(${u.banner})`:''}">${own?`<label class="btn sec bb">📷 ბანერი<input id="bf" type="file" accept="image/*" hidden></label>`:''}</div>
+ <div class="pf"><div class="avr">${av(u,110)}</div><div class="grow"><h2 style="margin:0">${esc(u.username)}</h2><div class="mu">👥 ${u.friends} მეგობარი${own?` · 👁 ${u.views} პროფილის ნახვა`:''}</div><p style="margin:6px 0 0">${esc(u.bio)||'<span class="mu">აღწერა არ არის</span>'}</p></div>
+ <div class="pbtn">${own?`<button class="btn" id="ed">✏️ რედაქტირება</button>`:`<button class="btn ${u.friend?'red':''}" id="fb">${u.friend?'ამოშალე მეგობრებიდან':'დაამატე მეგობრებში'}</button>${u.friend?`<button class="btn sec" onclick="location.hash='#/chat/${u.id}'">✉️ მიწერა</button>`:''}`}</div></div></div>
+ ${own?`<div class="card" id="ep" style="display:none"><label class="btn sec">📷 პროფილის ფოტო<input id="af" type="file" accept="image/*" hidden></label><p class="mu">აღწერა</p><textarea id="bio" rows="3" maxlength="200">${esc(u.bio)}</textarea><br><br><button class="btn" id="sv">შენახვა</button></div>`:''}<div id="feed"></div>`;
+ if(own){$('#ed').onclick=()=>{const e=$('#ep');e.style.display=e.style.display=='none'?'block':'none'};
+  $('#bf').onchange=e=>e.target.files[0]&&shrink(e.target.files[0],1000,async d=>{await api('/me','PUT',{banner:d});profile()});
+  $('#af').onchange=e=>e.target.files[0]&&shrink(e.target.files[0],220,async d=>{await api('/me','PUT',{avatar:d});start()});
+  $('#sv').onclick=async()=>{await api('/me','PUT',{bio:$('#bio').value});toast('შენახულია ✓');profile()}}
+ else $('#fb').onclick=async()=>{await api('/friends/'+id,'POST');profile(id)};
+ await feed($('#feed'),'?kind=post&user='+id)}
+
+async function pagesPage(){const ps=await api('/pages');
+ $('#main').innerHTML=`<div class="card"><h3 style="margin-top:0">📄 გვერდის შექმნა</h3><input id="pn" placeholder="გვერდის სახელი" maxlength="40"><div style="height:8px"></div><input id="pd" placeholder="მოკლე აღწერა" maxlength="120"><div style="height:10px"></div><button class="btn" id="pc">შექმნა</button></div>`+
+ (ps.map(p=>`<div class="card row"><div class="av sq" style="width:58px;height:58px;font-size:26px">${esc(p.name[0].toUpperCase())}</div><div class="grow"><b>${esc(p.name)}</b><div class="mu">${esc(p.descr)}</div><div class="mu">👥 ${p.followers} მიმდევარი · ავტორი: ${esc(p.owner)}</div></div><button class="btn ${p.followed?'sec':''}" onclick="pf(${p.id})">${p.followed?'✓ მიყვები':'მიყევი'}</button></div>`).join('')||'<div class="card mu">გვერდები ჯერ არ არის</div>');
+ $('#pc').onclick=async()=>{try{await api('/pages','POST',{name:$('#pn').value,descr:$('#pd').value});pagesPage()}catch(e){toast(e.message)}}}
+async function pf(id){await api('/pages/'+id+'/follow','POST');pagesPage()}
+
+async function chat(id){const fs=await api('/friends');
+ $('#main').innerHTML=`<div class="chat"><div class="card" style="padding:8px">${fs.map(f=>`<div class="fr row ${f.id==id?'on':''}" onclick="location.hash='#/chat/${f.id}'">${av(f,36)}<b>${esc(f.username)}</b></div>`).join('')||'<div class="mu" style="padding:8px">ჯერ მეგობრები არ გყავს. დაამატე „ხალხი“ გვერდიდან.</div>'}</div>
+ <div class="card">${id?`<div class="msgs" id="ms"></div><div class="row" style="margin-top:10px"><input id="mi" placeholder="დაწერე შეტყობინება..."><button class="btn" id="sb">გაგზავნა</button></div>`:'<div class="mu">აირჩიე მეგობარი მიმოწერის დასაწყებად</div>'}</div></div>`;
+ if(!id)return;
+ const load=async()=>{const ms=await api('/messages/'+id),el=$('#ms');if(!el)return;const bot=el.scrollHeight-el.scrollTop-el.clientHeight<60;
+  el.innerHTML=ms.map(m=>`<div class="m ${m.from_id==me.id?'me':''}" title="${when(m.created)}">${esc(m.text)}</div>`).join('')||'<div class="mu">დაიწყე საუბარი 👋</div>';if(bot)el.scrollTop=el.scrollHeight};
+ const send=async()=>{const i=$('#mi'),t=i.value;if(!t.trim())return;i.value='';try{await api('/messages/'+id,'POST',{text:t});load()}catch(e){toast(e.message)}};
+ $('#sb').onclick=send;$('#mi').onkeydown=e=>e.key=='Enter'&&send();
+ await load();$('#ms').scrollTop=1e9;timer=setInterval(load,3000)}
+
+function settings(){const dark=document.documentElement.dataset.theme=='dark';
+ $('#main').innerHTML=`<div class="card"><h3 style="margin-top:0">⚙️ პარამეტრები</h3><div class="row"><div class="grow">🌙 მუქი რეჟიმი</div><button class="sw ${dark?'on':''}" id="dm"></button></div></div>
+ <div class="card"><div style="margin-bottom:10px">🎨 ფერი</div><div class="row">${Object.keys(AC).map(n=>`<button class="swt" style="background:${AC[n][0]}" title="${n}" onclick="setAcc('${n}')"></button>`).join('')}</div></div>
+ <div class="card"><div style="margin-bottom:10px">🔑 პაროლის შეცვლა</div><input id="op" type="password" placeholder="ძველი პაროლი"><div style="height:8px"></div><input id="np" type="password" placeholder="ახალი პაროლი"><div style="height:10px"></div><button class="btn" id="cp">შეცვლა</button></div>
+ <div class="card"><button class="btn red" id="lo">გასვლა ანგარიშიდან</button></div>`;
+ $('#dm').onclick=()=>{const t=document.documentElement.dataset.theme=='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('theme',t);$('#dm').classList.toggle('on')};
+ $('#cp').onclick=async()=>{try{await api('/password','POST',{old:$('#op').value,new:$('#np').value});toast('პაროლი შეიცვალა ✓');$('#op').value=$('#np').value=''}catch(e){toast(e.message)}};
+ $('#lo').onclick=()=>logout()}
+
+function about(){$('#main').innerHTML=`<div class="card" style="text-align:center;padding:40px 20px"><div style="font-size:56px">💬</div><h1 style="color:var(--pr)">Georgian Chat</h1>
+ <p style="font-size:18px">ნიკოლოზ ჟღამაძემ შექმნა Georgian Chat-ი.</p><p class="mu">ქართული სოციალური ქსელი — მეგობრები, მიმოწერა, ფოტოები და ფირები ერთ სივრცეში.</p></div>`}
+
+token?start():showAuth();
+</script></body></html>
